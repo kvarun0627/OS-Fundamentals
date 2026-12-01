@@ -1,0 +1,39 @@
+# Build outputs
+bin/
+build/
+*.o
+*.d
+*.so
+*.a
+
+# Kernel module build artifacts
+*.ko
+*.mod
+*.mod.c
+*.mod.o
+.*.cmd
+Module.symvers
+modules.order
+.tmp_versions/
+
+# Kernel source / VM images (huge, never commit)
+linux/
+linux-*/
+*.img
+*.qcow2
+initramfs*/
+*.cpio*
+
+# Container rootfs
+projects/05-container/rootfs/
+
+# Profiling / debugging
+perf.data*
+core
+core.*
+vgcore.*
+
+# Editors
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,36 @@
+name: build
+
+on: [push, pull_request]
+
+jobs:
+  userspace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build labs (ASan + UBSan)
+        run: |
+          for d in labs/day*/; do
+            case "$d" in *day16*|*day17*) continue ;; esac   # kernel-side labs
+            echo "::group::$d"; make -C "$d"; echo "::endgroup::"
+          done
+
+      - name: Build projects
+        run: |
+          for p in 01-mysh 02-malloc 03-httpd 05-container; do
+            echo "::group::$p"; make -C "projects/$p"; echo "::endgroup::"
+          done
+
+      # Turn these on as each project is completed:
+      # - run: make -C labs/day01-c-refresher test
+      # - run: make -C projects/01-mysh test
+      # - run: make -C projects/02-malloc test
+      # - run: sudo apt-get install -y curl && make -C projects/03-httpd test
+
+  kernel-module:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y linux-headers-$(uname -r)
+      - run: make -C labs/day17-kernel-modules
+      - run: make -C projects/04-ringbuf-driver

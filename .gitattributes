@@ -1,0 +1,2 @@
+# Keep LF line endings: Makefiles and shell scripts break with CRLF inside WSL.
+* text=auto eol=lf
